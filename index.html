@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HadesNijam — ML Journey</title>
+  <meta name="description" content="Building ML from scratch, one model at a time." />
+
+  <!-- Dynamic favicon — updated from Firebase -->
+  <link rel="icon" id="favicon" href="assets/logo.png" type="image/png" />
+
+  <!-- Devicons — ML/DS tool icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <!-- Simple Icons for Kaggle, LeetCode extras -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo" id="nav-logo">Hades<span>Nijam</span></div>
+  <ul class="nav-links">
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="admin.html" class="nav-admin">Admin</a>
+</nav>
+
+<!-- ── Hero ───────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="floating-icons" id="floatingIcons"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow" id="hero-eyebrow">Machine Learning Journey</p>
+    <h1 class="hero-name" id="hero-name">Hades<span class="accent">Nijam</span></h1>
+    <p class="hero-tagline" id="hero-tagline">Building ML from scratch, one model at a time</p>
+    <div class="hero-desc-strip" id="hero-desc">
+      This site documents my progress — projects I've built, skills I'm developing,
+      and notes from the trenches of learning machine learning from scratch.
+    </div>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary" id="hero-cta-primary">View Projects</a>
+      <a href="#blog"     class="btn-outline"  id="hero-cta-secondary">Read the Blog</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- ── Journey ────────────────────────────────────────────── -->
+<section id="journey">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">The Journey</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="loading-state"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Projects ───────────────────────────────────────────── -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Projects</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid" id="projectsGrid">
+      <div class="loading-state"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Blog ───────────────────────────────────────────────── -->
+<section id="blog">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Notes from the Trenches</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="blog-list" id="blogList">
+      <div class="loading-state"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── About ──────────────────────────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">About</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text" id="about-text">
+        <p>Hey, I'm HadesNijam — learning machine learning from scratch and building in public.</p>
+        <p>This site is a living record of everything I'm figuring out: the math, the models, the mistakes, and the moments things finally click.</p>
+      </div>
+      <div class="about-skills">
+        <h3>Tools &amp; Skills</h3>
+        <div class="skill-list">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">NumPy</span>
+          <span class="skill-pill">Pandas</span>
+          <span class="skill-pill">scikit-learn</span>
+          <span class="skill-pill">TensorFlow</span>
+          <span class="skill-pill">PyTorch</span>
+          <span class="skill-pill">Matplotlib</span>
+          <span class="skill-pill">Jupyter</span>
+          <span class="skill-pill">Linear Algebra</span>
+          <span class="skill-pill">Statistics</span>
+        </div>
+        <div class="socials" id="about-socials"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-socials" id="footer-socials"></div>
+  <p class="footer-text">Built by <span>HadesNijam</span> — learning ML in public · Powered by Firebase</p>
+</footer>
+
+<!-- ── Firebase ───────────────────────────────────────────── -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import {
+    getFirestore, collection, doc, onSnapshot, query, orderBy
+  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  // ╔══════════════════════════════════════════════╗
+  // ║  PASTE YOUR FIREBASE CONFIG HERE             ║
+  // ╚══════════════════════════════════════════════╝
+  const firebaseConfig = {
+    apiKey: "AIzaSyD8yp-3iO9_iTDs_pqbTArkTl0Gr3fcCF4",
+    authDomain: "hadesnijam.firebaseapp.com",
+    projectId: "hadesnijam",
+    storageBucket: "hadesnijam.firebasestorage.app",
+    messagingSenderId: "384997462794",
+    appId: "1:384997462794:web:245cb42f6a14c9e759e0f3"
+  };
+  const app = initializeApp(firebaseConfig);
+  const db  = getFirestore(app);
+
+  // ── Floating Icons — 22 ML/DS tools ─────────────────────
+  const ICONS = [
+    { cls: 'devicon-python-plain colored'        },
+    { cls: 'devicon-tensorflow-original colored' },
+    { cls: 'devicon-pytorch-original colored'    },
+    { cls: 'devicon-numpy-original colored'      },
+    { cls: 'devicon-pandas-original colored'     },
+    { cls: 'devicon-jupyter-plain colored'       },
+    { cls: 'devicon-matplotlib-plain colored'    },
+    { cls: 'devicon-scikitlearn-plain colored'   },
+    { cls: 'devicon-keras-plain colored'         },
+    { cls: 'devicon-anaconda-original colored'   },
+    { cls: 'devicon-github-original colored'     },
+    { cls: 'devicon-vscode-plain colored'        },
+    { cls: 'devicon-git-plain colored'           },
+    { cls: 'devicon-docker-plain colored'        },
+    { cls: 'devicon-linux-plain'                 },
+    { cls: 'devicon-postgresql-plain colored'    },
+    { cls: 'devicon-r-plain colored'             },
+    { cls: 'devicon-opencv-plain colored'        },
+    { cls: 'devicon-bash-plain'                  },
+    { cls: 'devicon-googlecloud-plain colored'   },
+    { cls: 'devicon-kaggle-original colored'     },
+    { cls: 'devicon-markdown-original'           },
+  ];
+
+  // Spread icons across the full viewport in a natural scatter
+  const positions = [
+    { top:'7%',  left:'4%'  }, { top:'10%', left:'85%' },
+    { top:'18%', left:'12%' }, { top:'15%', left:'76%' },
+    { top:'28%', left:'2%'  }, { top:'25%', left:'91%' },
+    { top:'38%', left:'7%'  }, { top:'35%', left:'88%' },
+    { top:'50%', left:'3%'  }, { top:'48%', left:'93%' },
+    { top:'60%', left:'9%'  }, { top:'62%', left:'86%' },
+    { top:'72%', left:'5%'  }, { top:'70%', left:'90%' },
+    { top:'82%', left:'14%' }, { top:'80%', left:'80%' },
+    { top:'90%', left:'25%' }, { top:'88%', left:'68%' },
+    { top:'8%',  left:'45%' }, { top:'92%', left:'48%' },
+    { top:'44%', left:'95%' }, { top:'55%', left:'1%'  },
+  ];
+
+  const iconContainer = document.getElementById('floatingIcons');
+  ICONS.forEach((icon, i) => {
+    const pos = positions[i % positions.length];
+    const el  = document.createElement('div');
+    el.className = 'float-icon';
+    el.style.cssText = `top:${pos.top};left:${pos.left};animation-delay:${i * 0.05}s;animation-duration:${7 + (i % 5)}s;pointer-events:none;`;
+    el.innerHTML = `<i class="${icon.cls}"></i>`;
+    iconContainer.appendChild(el);
+  });
+
+  // ── SVG icon helpers ─────────────────────────────────────
+  const SVG = {
+    github: `<svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`,
+    twitter: `<svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.259 5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+    linkedin: `<svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>`,
+    leetcode: `<svg viewBox="0 0 24 24"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>`,
+  };
+
+  function makeSocialLink(href, svgKey, title) {
+    if (!href) return '';
+    return `<a href="${href}" class="social-link" title="${title}" target="_blank" rel="noopener">${SVG[svgKey]}</a>`;
+  }
+
+  // ── Hero real-time ───────────────────────────────────────
+  onSnapshot(doc(db, 'site', 'hero'), snap => {
+    if (!snap.exists()) return;
+    const d = snap.data();
+    if (d.eyebrow)      document.getElementById('hero-eyebrow').textContent = d.eyebrow;
+    if (d.name)         document.getElementById('hero-name').innerHTML = d.name.replace('Nijam', '<span class="accent">Nijam</span>');
+    if (d.tagline)      document.getElementById('hero-tagline').textContent = d.tagline;
+    if (d.description)  document.getElementById('hero-desc').textContent = d.description;
+    if (d.ctaPrimary)   document.getElementById('hero-cta-primary').textContent  = d.ctaPrimary;
+    if (d.ctaSecondary) document.getElementById('hero-cta-secondary').textContent = d.ctaSecondary;
+    if (d.ctaPrimaryLink)   document.getElementById('hero-cta-primary').href  = d.ctaPrimaryLink;
+    if (d.ctaSecondaryLink) document.getElementById('hero-cta-secondary').href = d.ctaSecondaryLink;
+  });
+
+  // ── Settings real-time (favicon) ─────────────────────────
+  onSnapshot(doc(db, 'site', 'settings'), snap => {
+    if (!snap.exists()) return;
+    const d = snap.data();
+    if (d.faviconUrl) {
+      document.getElementById('favicon').href = d.faviconUrl;
+    }
+  });
+
+  // ── About + Socials real-time ────────────────────────────
+  onSnapshot(doc(db, 'site', 'about'), snap => {
+    const d = snap.exists() ? snap.data() : {};
+    if (d.bio) document.getElementById('about-text').innerHTML = `<p>${d.bio.replace(/\n/g, '</p><p>')}</p>`;
+
+    const links = [
+      makeSocialLink(d.github,   'github',   'GitHub'),
+      makeSocialLink(d.twitter,  'twitter',  'Twitter/X'),
+      makeSocialLink(d.linkedin, 'linkedin', 'LinkedIn'),
+      makeSocialLink(d.leetcode, 'leetcode', 'LeetCode'),
+    ].join('');
+
+    document.getElementById('about-socials').innerHTML  = links;
+    document.getElementById('footer-socials').innerHTML = links;
+  });
+
+  // ── Journey real-time ────────────────────────────────────
+  onSnapshot(query(collection(db, 'journey'), orderBy('date', 'desc')), snap => {
+    const el = document.getElementById('timeline');
+    if (snap.empty) { el.innerHTML = '<div class="empty-state">No milestones yet.</div>'; return; }
+    el.innerHTML = '';
+    snap.forEach(d => {
+      const m = d.data();
+      const div = document.createElement('div');
+      div.className = 'timeline-item';
+      div.innerHTML = `
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">${m.date || ''}</div>
+        <div class="timeline-title">${m.title || ''}</div>
+        <div class="timeline-desc">${m.description || ''}</div>`;
+      el.appendChild(div);
+    });
+    observe('.timeline-item');
+  });
+
+  // ── Projects real-time ───────────────────────────────────
+  onSnapshot(query(collection(db, 'projects'), orderBy('createdAt', 'desc')), snap => {
+    const grid = document.getElementById('projectsGrid');
+    if (snap.empty) { grid.innerHTML = '<div class="empty-state">No projects yet.</div>'; return; }
+    grid.innerHTML = '';
+    snap.forEach(d => {
+      const p    = d.data();
+      const tags = (p.tags || '').split(',').map(t => t.trim()).filter(Boolean);
+      const card = document.createElement('div');
+      card.className = 'project-card';
+      card.innerHTML = `
+        <div class="project-tags">${tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        <div class="project-title">${p.title || ''}</div>
+        <div class="project-desc">${p.description || ''}</div>
+        ${p.github ? `<a class="project-link" href="${p.github}" target="_blank" rel="noopener">
+          View on GitHub
+          <svg viewBox="0 0 24 24" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>` : ''}`;
+      grid.appendChild(card);
+    });
+    observe('.project-card');
+  });
+
+  // ── Blog real-time ───────────────────────────────────────
+  onSnapshot(query(collection(db, 'blogs'), orderBy('createdAt', 'desc')), snap => {
+    const list = document.getElementById('blogList');
+    if (snap.empty) { list.innerHTML = '<div class="empty-state">No posts yet.</div>'; return; }
+    list.innerHTML = '';
+    snap.forEach(d => {
+      const post = d.data();
+      const item = document.createElement('div');
+      item.className = 'blog-item';
+      item.innerHTML = `
+        <div class="blog-date">${post.date || ''}</div>
+        <div>
+          <div class="blog-title">${post.title || ''}</div>
+          <div class="blog-excerpt">${post.excerpt || ''}</div>
+        </div>
+        <div class="blog-arrow">→</div>`;
+      item.addEventListener('click', () => { window.location.href = `blog-post.html?id=${d.id}`; });
+      list.appendChild(item);
+    });
+    observe('.blog-item');
+  });
+
+  // ── Scroll reveal ────────────────────────────────────────
+  function observe(selector) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(selector).forEach(el => io.observe(el));
+  }
+  // Mouse parallax for floating icons
+  document.addEventListener('mousemove', e => {
+    const cx = window.innerWidth  / 2;
+    const cy = window.innerHeight / 2;
+    const dx = (e.clientX - cx) / cx; // -1 to 1
+    const dy = (e.clientY - cy) / cy; // -1 to 1
+
+  document.querySelectorAll('.float-icon').forEach((icon, i) => {
+    const depth  = 0.3 + (i % 4) * 0.15; // different depth per icon
+    const moveX  = dx * depth * 18;
+    const moveY  = dy * depth * 18;
+    icon.style.transform = `translate(${moveX}px, ${moveY}px)`;
+  });
+});
+</script>
+</body>
+</html>
